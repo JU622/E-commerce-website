@@ -1,0 +1,215 @@
+/* Checkout Payment Unique Design */
+.payment-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.payment-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.payment-title {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2.5rem;
+  place-items: center;
+}
+
+.method-card {
+  position: relative;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 28px;
+  padding: 2.5rem 2rem;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+  min-height: 320px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 380px;
+}
+
+.method-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.method-card:hover::before,
+.method-card.active::before {
+  transform: scaleX(1);
+}
+
+.method-card:hover {
+  transform: translateY(-15px) scale(1.02);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+  background: rgba(255,255,255,0.25);
+}
+
+.method-card.active {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(40,116,240,0.2), 0 25px 50px rgba(0,0,0,0.25);
+  background: rgba(255,255,255,0.3);
+}
+
+.method-icon {
+  font-size: clamp(3.5rem, 10vw, 4.5rem);
+  margin-bottom: 1.5rem;
+  display: block;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+}
+
+.method-cod .method-icon {
+  background: linear-gradient(135deg, #28a745, #20c997);
+}
+
+.method-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-align: center;
+  color: var(--text-dark);
+}
+
+.method-desc {
+  color: var(--text-light);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.upi-qr-section {
+  text-align: center;
+  margin: 1.5rem 0 2rem;
+}
+
+.qr-glow {
+  display: none;
+  box-shadow: 0 0 30px rgba(40,116,240,0.4);
+  border-radius: 20px;
+  padding: 1rem;
+  background: rgba(255,255,255,0.9);
+  margin-bottom: 1rem;
+}
+
+.qr-instruction {
+  font-weight: 500;
+  color: var(--text-light);
+  margin-top: 1rem;
+}
+
+.payment-btn {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 1rem 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 52px;
+}
+
+.upi-btn {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+}
+
+.upi-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(102,126,234,0.4);
+}
+
+.upi-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.cod-btn {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: white;
+}
+
+.cod-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(40,167,69,0.4);
+}
+
+.message-panel {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 16px;
+  text-align: center;
+  display: none;
+  font-weight: 500;
+}
+
+.message-success {
+  background: rgba(40,167,69,0.1);
+  border: 1px solid rgba(40,167,69,0.3);
+  color: #28a745;
+}
+
+.message-info {
+  background: rgba(40,116,240,0.1);
+  border: 1px solid rgba(40,116,240,0.3);
+  color: #2874f0;
+}
+
+.security-notice {
+  text-align: center;
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  background: rgba(40,116,240,0.05);
+  border-radius: 16px;
+  font-weight: 500;
+  color: #2874f0;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .payment-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .method-card {
+    min-height: 280px;
+    padding: 2rem 1.5rem;
+  }
+  
+  .payment-container {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .method-icon {
+    font-size: 3rem;
+  }
+}

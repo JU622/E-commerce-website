@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delivery Address - FlipMart</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <h2><i class="fas fa-shopping-bag"></i> FlipMart</h2>
+      </div>
+      <div class="nav-icons">
+        <a href="index.html" class="nav-icon"><i class="fas fa-home"></i> Home</a>
+        <a href="checkout.html" class="nav-icon"><i class="fas fa-credit-card"></i> Payment</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="address-form">
+    <div class="glass-card">
+      <h1 style="text-align: center; font-size: 2.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        <i class="fas fa-map-marker-alt"></i> Delivery Address
+      </h1>
+
+      <!-- Saved Addresses -->
+      <div id="savedAddresses">
+        <h3 style="margin-bottom: 1.5rem;">📍 Saved Addresses</h3>
+        <div id="savedList"></div>
+        <button onclick="addNewAddress()" class="cta-btn" style="width: 100%; margin: 1rem 0;">
+          <i class="fas fa-plus"></i> Add New Address
+        </button>
+      </div>
+
+      <!-- New Address Form -->
+      <div id="newAddressForm" style="display: none;">
+        <div class="address-grid">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input id="fullName" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input id="phone" type="tel" required>
+          </div>
+          <div class="form-group">
+            <label>Complete Address *</label>
+            <textarea id="address1" rows="2" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Landmark</label>
+            <input id="landmark">
+          </div>
+          <div class="form-group">
+            <label>Pincode *</label>
+            <input id="pincode" type="number" required>
+          </div>
+          <div class="form-group">
+            <label>City *</label>
+            <select id="city" required>
+              <option value="">Select City</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>State *</label>
+            <select id="state" required onchange="populateCities(this.value)">
+              <option value="">Select State</option>
+              <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+              <option value="Andhra Pradesh">Andhra Pradesh</option>
+              <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+              <option value="Assam">Assam</option>
+              <option value="Bihar">Bihar</option>
+              <option value="Chandigarh">Chandigarh</option>
+              <option value="Chhattisgarh">Chhattisgarh</option>
+              <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Goa">Goa</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Haryana">Haryana</option>
+              <option value="Himachal Pradesh">Himachal Pradesh</option>
+              <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+              <option value="Jharkhand">Jharkhand</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Kerala">Kerala</option>
+              <option value="Ladakh">Ladakh</option>
+              <option value="Lakshadweep">Lakshadweep</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Manipur">Manipur</option>
+              <option value="Meghalaya">Meghalaya</option>
+              <option value="Mizoram">Mizoram</option>
+              <option value="Nagaland">Nagaland</option>
+              <option value="Odisha">Odisha</option>
+              <option value="Puducherry">Puducherry</option>
+              <option value="Punjab">Punjab</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Sikkim">Sikkim</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Telangana">Telangana</option>
+              <option value="Tripura">Tripura</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Uttarakhand">Uttarakhand</option>
+              <option value="West Bengal">West Bengal</option>
+            </select>
+          </div>
+        </div>
+        <div class="map-preview" id="mapPreview">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d0!2d72.831606!3d19.058967!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDAzJzMyLjUiTiA3MsKwNDknNTguNyJF!5e0!3m2!1sen-US!2sin!4v1699999999999" width="100%" height="100%" style="border:0; border-radius:20px;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+          <button onclick="saveAddress()" class="cta-gradient cta-btn" style="flex: 1;">
+            <i class="fas fa-save"></i> Save & Continue
+          </button>
+          <button onclick="toggleForm()" class="cta-btn" style="flex: 1; background: #6c757d;">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let addresses = JSON.parse(localStorage.getItem('addresses')) || [];
+    let editingIndex = -1;
+
+    function renderSavedAddresses() {
+      const list = document.getElementById('savedList');
+      if (addresses.length === 0) {
+        list.innerHTML = '<p style="text-align: center; color: #666; font-style: italic;">No saved addresses. Add your first address!</p>';
+        return;
+      }
+      list.innerHTML = addresses.map((addr, index) => `
+        <div class="saved-address glass-card">
+          <div style="flex: 1;">
+            <h4>${addr.fullName}</h4>
+            <p>${addr.address1}${addr.landmark ? ', ' + addr.landmark : ''}</p>
+            <p>${addr.city}, ${addr.state} - ${addr.pincode}</p>
+            <p style="color: #666; font-size: 0.9rem;">${addr.phone}</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button onclick="editAddress(${index})" style="padding: 0.5rem 1rem; border: none; background: #007bff; color: white; border-radius: 8px; cursor: pointer;">
+              Edit
+            </button>
+            <button onclick="deleteAddress(${index})" style="padding: 0.5rem 1rem; border: none; background: #dc3545; color: white; border-radius: 8px; cursor: pointer;">
+              Delete
+            </button>
+            <button onclick="useAddress(${index})" style="padding: 0.5rem 1rem; border: none; background: #28a745; color: white; border-radius: 8px; cursor: pointer;">
+              Use This
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addNewAddress() {
+      document.getElementById('savedAddresses').style.display = 'none';
+      document.getElementById('newAddressForm').style.display = 'block';
+      loadFormData();
+    }
+
+    function populateCities(state) {
+      const citySelect = document.getElementById('city');
+      citySelect.innerHTML = '<option value="">Select City</option>';
+      
+      if (!state) return;
+      
+      const stateToCities = {
+        "Andaman and Nicobar Islands": ["Port Blair"],
+        "Andhra Pradesh": ["Visakhapatnam", "Vijayawada", "Guntur", "Nellore", "Tirupati", "Kurnool", "Rajahmundry", "Kadapa"],
+        "Arunachal Pradesh": ["Itanagar", "Naharlagun"],
+        "Assam": ["Guwahati", "Silchar", "Dibrugarh", "Jorhat", "Tinsukia"],
+        "Bihar": ["Patna", "Gaya", "Bhagalpur", "Muzaffarpur", "Darbhanga"],
+        "Chandigarh": ["Chandigarh"],
+        "Chhattisgarh": ["Raipur", "Bhilai", "Bilaspur", "Korba", "Raigarh"],
+        "Dadra and Nagar Haveli and Daman and Diu": ["Daman", "Silvassa"],
+        "Delhi": ["Delhi", "New Delhi"],
+        "Goa": ["Panaji", "Margao"],
+        "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhavnagar"],
+        "Haryana": ["Gurugram", "Faridabad", "Panipat", "Ambala", "Yamunanagar"],
+        "Himachal Pradesh": ["Shimla", "Mandi", "Solan", "Dharamshala"],
+        "Jammu and Kashmir": ["Srinagar", "Jammu"],
+        "Jharkhand": ["Ranchi", "Dhanbad", "Jamshedpur", "Bokaro Steel City"],
+        "Karnataka": ["Bengaluru", "Hubli-Dharwad", "Mysuru", "Mangaluru", "Belagavi"],
+        "Kerala": ["Kochi", "Thiruvananthapuram", "Kozhikode", "Thrissur", "Kollam"],
+        "Ladakh": ["Leh"],
+        "Lakshadweep": ["Kavaratti"],
+        "Madhya Pradesh": ["Indore", "Bhopal", "Jabalpur", "Gwalior", "Ujjain"],
+        "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Thane", "Nashik", "Aurangabad"],
+        "Manipur": ["Imphal"],
+        "Meghalaya": ["Shillong"],
+        "Mizoram": ["Aizawl"],
+        "Nagaland": ["Dimapur", "Kohima"],
+        "Odisha": ["Bhubaneswar", "Cuttack", "Rourkela", "Berhampur"],
+        "Puducherry": ["Puducherry"],
+        "Punjab": ["Ludhiana", "Amritsar", "Jalandhar", "Patiala"],
+        "Rajasthan": ["Jaipur", "Jodhpur", "Kota", "Bikaner", "Ajmer"],
+        "Sikkim": ["Gangtok"],
+        "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem"],
+        "Telangana": ["Hyderabad", "Warangal", "Nizamabad"],
+        "Tripura": ["Agartala"],
+        "Uttar Pradesh": ["Lucknow", "Kanpur", "Ghaziabad", "Agra", "Meerut"],
+        "Uttarakhand": ["Dehradun", "Haldwani", "Roorkee"],
+        "West Bengal": ["Kolkata", "Howrah", "Durgapur", "Asansol"]
+      };
+      
+      const cities = stateToCities[state] || [];
+      cities.forEach(city => {
+        const option = document.createElement('option');
+        option.value = city;
+        option.textContent = city;
+        citySelect.appendChild(option);
+      });
+    }
+
+    function toggleForm() {
+      document.getElementById('savedAddresses').style.display = 'block';
+      document.getElementById('newAddressForm').style.display = 'none';
+      editingIndex = -1;
+    }
+
+    function loadFormData(index = -1) {
+      if (index >= 0) {
+        const addr = addresses[index];
+        document.getElementById('fullName').value = addr.fullName;
+        document.getElementById('phone').value = addr.phone;
+        document.getElementById('address1').value = addr.address1;
+        document.getElementById('landmark').value = addr.landmark || '';
+        document.getElementById('pincode').value = addr.pincode;
+        document.getElementById('city').value = addr.city;
+        document.getElementById('state').value = addr.state;
+        if (addr.state) populateCities(addr.state);
+      }
+    }
+
+    function saveAddress() {
+      const address = {
+        fullName: document.getElementById('fullName').value,
+        phone: document.getElementById('phone').value,
+        address1: document.getElementById('address1').value,
+        landmark: document.getElementById('landmark').value,
+        pincode: document.getElementById('pincode').value,
+        city: document.getElementById('city').value,
+        state: document.getElementById('state').value,
+        dateAdded: new Date().toISOString()
+      };
+
+      if (editingIndex >= 0) {
+        addresses[editingIndex] = address;
+      } else {
+        addresses.unshift(address);
+      }
+
+localStorage.setItem('addresses', JSON.stringify(addresses));
+      localStorage.setItem('deliveryAddress', JSON.stringify(address));
+      toggleForm();
+      renderSavedAddresses();
+      window.location.href = 'checkout.html';
+    }
+
+    function editAddress(index) {
+      editingIndex = index;
+      loadFormData(index);
+      addNewAddress();
+    }
+
+    function deleteAddress(index) {
+      addresses.splice(index, 1);
+      localStorage.setItem('addresses', JSON.stringify(addresses));
+      renderSavedAddresses();
+    }
+
+    function useAddress(index) {
+      const addr = addresses[index];
+      localStorage.setItem('deliveryAddress', JSON.stringify(addr));
+      window.location.href = 'checkout.html';
+    }
+
+    // Initialize
+    renderSavedAddresses();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Status - FlipMart</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2><i class="fas fa-shopping-bag"></i> FlipMart Seller</h2>
+            </div>
+            <div class="nav-icons">
+                <div class="nav-icon">
+                    <i class="fas fa-home"></i>
+                    <a href="index.html">Home</a>
+                </div>
+                <div class="nav-icon">
+                    <i class="fas fa-user"></i>
+                    <span id="sellerUserEmail"></span>
+                </div>
+                <div class="nav-icon">
+                    <i class="fas fa-sign-out-alt" onclick="logout()"></i>
+                    <span>Logout</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 4rem 2rem; max-width: 800px; margin: 0 auto;">
+        <div class="seller-status-card">
+            <h1><i class="fas fa-store"></i> Seller Status</h1>
+            <div id="sellerStatusContainer">
+                <div class="status-loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading your seller status...</p>
+                </div>
+            </div>
+
+            <div id="sellerActions" style="display: none; margin-top: 2rem;">
+                <button id="reRequestBtn" class="btn-secondary" style="display: none;">Submit New Request</button>
+                <a href="seller-dashboard.html" class="cta-btn" id="dashboardBtn" style="display: none;">
+                    <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>FlipMart Seller</h3>
+                <p>Manage your store and products easily.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 FlipMart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Seller status colors
+        const STATUS_CONFIG = {
+            'pending': { icon: 'fa-clock', color: '#f39c12', label: 'Under Review' },
+            'approved': { icon: 'fa-check-circle', color: '#27ae60', label: 'Approved' },
+            'rejected': { icon: 'fa-times-circle', color: '#e74c3c', label: 'Rejected' }
+        };
+
+        let currentUserId = localStorage.getItem('sellerUserId');
+
+        async function loadSellerStatus() {
+            const container = document.getElementById('sellerStatusContainer');
+            const actions = document.getElementById('sellerActions');
+            const userEmailEl = document.getElementById('sellerUserEmail');
+            
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!user || !currentUserId) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            userEmailEl.textContent = user.email;
+
+            try {
+                const response = await fetch(`/api/seller-status?userId=${encodeURIComponent(currentUserId)}`);
+                const sellerData = await response.json();
+                
+                if (!sellerData.hasRequested) {
+                    showStatusNone();
+                    return;
+                }
+
+                const status = sellerData.status;
+                showStatus(status, sellerData);
+                
+            } catch (error) {
+                console.error('Failed to load seller status:', error);
+                container.innerHTML = '<p>Error loading status. <button onclick="loadSellerStatus()">Retry</button></p>';
+            }
+        }
+
+        function showStatus(status, data) {
+            const container = document.getElementById('sellerStatusContainer');
+            const actions = document.getElementById('sellerActions');
+            const reRequestBtn = document.getElementById('reRequestBtn');
+            const dashboardBtn = document.getElementById('dashboardBtn');
+            
+            const config = STATUS_CONFIG[status];
+            
+            container.innerHTML = `
+                <div class="status-badge" style="background: ${config.color}20; color: ${config.color}; border: 2px solid ${config.color};">
+                    <i class="fas ${config.icon}"></i>
+                    <h2>${config.label}</h2>
+                    <p>Request ID: ${data.requestId}</p>
+                    <p>Requested: ${new Date(data.requestDate).toLocaleDateString()}</p>
+                    ${status === 'rejected' ? '<p>Please re-submit if you wish to try again.</p>' : ''}
+                </div>
+            `;
+            
+            actions.style.display = 'block';
+            
+            if (status === 'approved') {
+                dashboardBtn.style.display = 'inline-block';
+            } else if (status === 'rejected') {
+                reRequestBtn.style.display = 'inline-block';
+                reRequestBtn.onclick = openSellerModal;
+            }
+        }
+
+        function showStatusNone() {
+            const container = document.getElementById('sellerStatusContainer');
+            container.innerHTML = `
+                <div class="status-empty">
+                    <i class="fas fa-store-slash"></i>
+                    <h2>No Seller Request Found</h2>
+                    <p>You haven't submitted a seller request yet. <button class="btn-primary" onclick="openSellerModal()">Start Selling</button></p>
+                </div>
+            `;
+        }
+
+        async function openSellerModal() {
+            sellerModal.classList.add('active');
+        }
+
+        function logout() {
+            localStorage.removeItem('user');
+            localStorage.removeItem('sellerStatus');
+            localStorage.removeItem('sellerUserId');
+            window.location.href = 'index.html';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', loadSellerStatus);
+    </script>
+</body>
+</html>

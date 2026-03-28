@@ -1,0 +1,311 @@
+/* Neumorphism + Extrude 3D Design for Order Confirmed */
+:root {
+  --bg-primary: linear-gradient(145deg, #e6e6e6, #ffffff);
+  --neumo-light: rgba(255,255,255,0.7);
+  --neumo-dark: rgba(0,0,0,0.1);
+  --shadow-inset: inset 6px 6px 12px var(--neumo-dark), inset -6px -6px 12px var(--neumo-light);
+  --shadow-extrude: 8px 8px 16px var(--neumo-dark), -8px -8px 16px var(--neumo-light);
+  --accent-gradient: radial-gradient(circle at 30% 30%, #ff6b6b 0%, #ffa500 50%, #ffdd44 100%);
+  --success-neum: #e0f2e9;
+}
+
+.order-confirmed-neumorphic {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.neum-card-main {
+  background: var(--bg-primary);
+  border-radius: 40px;
+  padding: clamp(3rem, 8vw, 6rem) clamp(2rem, 5vw, 4rem);
+  max-width: 550px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  box-shadow: var(--shadow-extrude);
+  margin-bottom: 3rem;
+}
+
+.neum-icon-container {
+  width: clamp(120px, 30vw, 160px);
+  height: clamp(120px, 30vw, 160px);
+  margin: 0 auto 2.5rem;
+  background: var(--bg-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-extrude);
+  position: relative;
+}
+
+.neum-icon {
+  font-size: clamp(4rem, 12vw, 5.5rem);
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 8px 16px rgba(255,107,107,0.3));
+  animation: iconPulse 2s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.neum-title {
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: 800;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.neum-subtitle {
+  font-size: clamp(1.15rem, 3.5vw, 1.5rem);
+  color: #666;
+  margin-bottom: 3rem;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.order-id-neum {
+  background: var(--bg-primary);
+  border-radius: 25px;
+  padding: 1.75rem 2.5rem;
+  margin: 2rem 0 3rem;
+  font-family: 'SF Mono', Monaco, monospace;
+  font-size: clamp(1.15rem, 3vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-extrude);
+  position: relative;
+  overflow: hidden;
+}
+
+.order-id-neum::before {
+  content: '✓ CONFIRMED';
+  position: absolute;
+  top: -1.5rem;
+  left: 2.5rem;
+  background: var(--bg-primary);
+  padding: 0 1.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #888;
+  box-shadow: 0 4px 8px var(--neumo-dark);
+}
+
+.order-id-code {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(60deg); }
+}
+
+.neum-button-primary {
+  background: var(--bg-primary);
+  border: none;
+  border-radius: 30px;
+  padding: clamp(1.2rem, 3.5vw, 1.5rem) clamp(2.5rem, 6vw, 4rem);
+  font-size: clamp(1.1rem, 2.8vw, 1.3rem);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-extrude);
+  position: relative;
+  overflow: hidden;
+  color: var(--text-dark);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.neum-button-primary:hover {
+  transform: translateY(-8px);
+  box-shadow: 12px 12px 24px var(--neumo-dark), -12px -12px 24px var(--neumo-light);
+}
+
+.neum-button-primary:active {
+  box-shadow: var(--shadow-inset);
+  transform: translateY(-2px);
+}
+
+.summary-cluster {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--bg-primary);
+  border-radius: 35px;
+  padding: 0;
+  margin: 0 0 3rem 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-extrude);
+  max-width: 450px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.summary-item {
+  position: relative;
+  padding: 1.75rem 2.5rem;
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+}
+
+.summary-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neumo-dark), transparent);
+}
+
+.summary-label {
+  font-weight: 600;
+  color: #666;
+  position: relative;
+}
+
+.summary-value {
+  font-weight: 800;
+  color: var(--text-dark);
+  position: relative;
+}
+
+.summary-items-row {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.summary-address-row {
+  background: linear-gradient(135deg, #f0f8ff 0%, #d1ecf1 100%);
+}
+
+.summary-payment-row {
+  background: linear-gradient(135deg, #e8f5e8 0%, #d4edda 100%);
+}
+
+.summary-total-row {
+  background: var(--accent-gradient);
+  color: white;
+  font-size: clamp(1.3rem, 4vw, 1.7rem);
+  font-weight: 900;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.summary-total-row .summary-label {
+  color: rgba(255,255,255,0.9);
+  opacity: 0.95;
+}
+
+.neum-security {
+  background: var(--bg-primary);
+  border-radius: 25px;
+  padding: 2rem clamp(1.5rem, 4vw, 2.5rem);
+  box-shadow: var(--shadow-extrude);
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  line-height: 1.6;
+  color: #666;
+  position: relative;
+}
+
+.neum-security::before {
+  content: '🔒';
+  position: absolute;
+  top: -1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  background: var(--bg-primary);
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 12px var(--neumo-dark);
+  border-radius: 50%;
+}
+
+.neum-continue {
+  background: var(--bg-primary);
+  border: none;
+  border-radius: 25px;
+  padding: clamp(1.1rem, 3vw, 1.4rem) clamp(2rem, 5vw, 3rem);
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-extrude);
+  color: var(--text-dark);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.neum-continue:hover {
+  transform: translateY(-6px);
+  box-shadow: 10px 10px 20px var(--neumo-dark), -10px -10px 20px var(--neumo-light);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .summary-cluster {
+    max-width: 100%;
+    border-radius: 28px;
+  }
+  
+  .summary-item {
+    padding: 1.5rem 2rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  
+  .summary-total-row {
+    font-size: clamp(1.4rem, 5vw, 1.8rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .neum-card-main {
+    padding: clamp(2rem, 6vw, 4rem) 1.5rem;
+    border-radius: 30px;
+  }
+}
+
+/* Micro-interactions */
+@keyframes popIn {
+  0% { transform: scale(0.8) translateY(20px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.summary-item:nth-child(1) { animation: popIn 0.6s ease 0.1s both; }
+.summary-item:nth-child(2) { animation: popIn 0.6s ease 0.2s both; }
+.summary-item:nth-child(3) { animation: popIn 0.6s ease 0.3s both; }
+.summary-item:nth-child(4) { animation: popIn 0.6s ease 0.4s both; }

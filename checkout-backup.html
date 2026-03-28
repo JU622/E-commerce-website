@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout - FlipMart</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .checkout-wrapper { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
+    .step-header { 
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text; 
+      -webkit-text-fill-color: transparent; 
+      font-size: 2.5rem; 
+      font-weight: 700; 
+      text-align: center; 
+      margin-bottom: 3rem;
+    }
+    .checkout-card { 
+      background: white; 
+      border-radius: 24px; 
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1); 
+      padding: 2.5rem; 
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .form-field {
+      position: relative;
+    }
+    .form-field input, .form-field select {
+      width: 100%;
+      padding: 1.2rem 1rem;
+      border: 2px solid #e8ecf4;
+      border-radius: 16px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: #fafbfc;
+    }
+    .form-field input:focus, .form-field select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 4px rgba(40,116,240,0.15);
+      background: white;
+      transform: translateY(-1px);
+    }
+    .qr-container {
+      background: linear-gradient(145deg, #f0f9ff, #e3f2fd);
+      border-radius: 24px;
+      padding: 2.5rem;
+      text-align: center;
+      border: 1px solid rgba(40,116,240,0.1);
+      box-shadow: 0 10px 40px rgba(40,116,240,0.08);
+    }
+    .qr-code {
+      max-width: 260px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      margin: 1.5rem auto;
+      display: block;
+    }
+    .qr-label {
+      font-weight: 700;
+      color: var(--primary-color);
+      margin: 1rem 0 0.5rem;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+    }
+    .amount-highlight {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--secondary-color);
+      background: linear-gradient(135deg, var(--secondary-color), #e55a2b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 1rem 0;
+    }
+    .status-display {
+      padding: 1.2rem;
+      border-radius: 16px;
+      margin-top: 1.5rem;
+      font-weight: 600;
+      font-size: 1.05rem;
+      text-align: center;
+    }
+    .status-success { 
+      background: linear-gradient(135deg, #d4edda, #c8e6c9); 
+      color: #2e7d32; 
+    }
+    .status-processing { 
+      background: linear-gradient(135deg, #fff3e0, #ffe0b2); 
+      color: #ef6c00; 
+    }
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.5rem;
+      border: 2px solid #e8ecf4;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 1rem;
+    }
+    .payment-option:hover, .payment-option.active {
+      border-color: var(--primary-color);
+      box-shadow: 0 10px 30px rgba(40,116,240,0.15);
+      transform: translateY(-2px);
+    }
+    .payment-icon {
+      font-size: 2rem;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      border-radius: 16px;
+    }
+    @media (max-width: 768px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .checkout-card { padding: 1.5rem; }
+      .qr-container { padding: 1.5rem; }
+    }
+    #card-element { 
+      border: 2px solid #e8ecf4; 
+      padding: 1.2rem; 
+      border-radius: 16px; 
+      background: #fafbfc;
+      margin: 1rem 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <h2><i class="fas fa-shopping-bag"></i> FlipMart</h2>
+      </div>
+      <div class="nav-icons">
+        <a href="index.html" class="nav-icon"><i class="fas fa-home"></i> <span>Home</span></a>
+        <a href="#" class="nav-icon" onclick="openAccountModal()"><i class="fas fa-user"></i> <span>Account</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="checkout-wrapper">
+    <h1 class="step-header">🛒 Checkout</h1>
+    
+    <!-- Address -->
+    <div class="checkout-card">
+      <h3><i class="fas fa-map-marker-alt"></i> Delivery Details</h3>
+      <div class="form-grid">
+        <div class="form-field">
+          <input id="fullName" placeholder="Full Name *" required>
+        </div>
+        <div class="form-field">
+          <input id="phone" placeholder="Phone *" required>
+        </div>
+        <div class="form-field">
+          <input id="address1" placeholder="Complete Address *" required>
+        </div>
+        <div class="form-field">
+          <input id="address2" placeholder="Landmark / Building">
+        </div>
+        <div class="form-field">
+          <input id="pincode" placeholder="Pincode *" required>
+        </div>
+        <div class="form-field">
+          <input id="city" placeholder="City *" required>
+        </div>
+        <div class="form-field">
+          <select id="state" required>
+            <option value="">Select State</option>
+            <option value="Andhra Pradesh">Andhra Pradesh</option>
+            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+            <option value="Assam">Assam</option>
+            <option value="Bihar">Bihar</option>
+            <option value="Chhattisgarh">Chhattisgarh</option>
+            <option value="Goa">Goa</option>
+            <option value="Gujarat">Gujarat</option>
+            <option value="Haryana">Haryana</option>
+            <option value="Himachal Pradesh">Himachal Pradesh</option>
+            <option value="Jharkhand">Jharkhand</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Madhya Pradesh">Madhya Pradesh</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Manipur">Manipur</option>
+            <option value="Meghalaya">Meghalaya</option>
+            <option value="Mizoram">Mizoram</option>
+            <option value="Nagaland">Nagaland</option>
+            <option value="Odisha">Odisha</option>
+            <option value="Punjab">Punjab</option>
+            <option value="Rajasthan">Rajasthan</option>
+            <option value="Sikkim">Sikkim</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Telangana">Telangana</option>
+            <option value="Tripura">Tripura</option>
+            <option value="Uttar Pradesh">Uttar Pradesh</option>
+            <option value="Uttarakhand">Uttarakhand</option>
+            <option value="West Bengal">West Bengal</option>
+          </select>
+        </div>
+      </div>
+      <button id="confirmAddress" class="cta-btn" style="width:100%; margin-top:1.5rem;">Save Address & Continue</button>
+      <p id="addressStatus" style="margin-top:1rem;"></p>
+    </div>
+
+    <!-- Summary -->
+    <div class="checkout-card summary-card">
+      <h3>📦 Order Summary</h3>
+      <div style="font-size:1.4rem; margin:1.5rem 0;">
+        <strong>Total: <span id="totalINR">₹0</span></strong>
+      </div>
+    </div>
+
+    <!-- Payment -->
+    <div class="checkout-card payment-card">
+      <h3>💳 Choose Payment</h3>
+      <div class="payment-option active" data-method="online">
+        <div class="payment-icon">📱</div>
+        <div>
+          <strong>UPI / QR Scan</strong>
+          <p>Instant payment via PhonePe, GPay, Paytm</p>
+        </div>
+      </div>
+      <div class="payment-option" data-method="card">
+        <div class="payment-icon">💳</div>
+        <div>
+          <strong>Card Payment</strong>
+          <p>Visa, Mastercard, Rupay - Secure Stripe</p>
+        </div>
+      </div>
+      <div class="payment-option" data-method="cod">
+        <div class="payment-icon">🚚</div>
+        <div>
+          <strong>Cash on Delivery</strong>
+          <p>Pay when delivery person arrives</p>
+        </div>
+      </div>
+
+      <div id="onlinePayment">
+        <div class="qr-container">
+          <img id="upiQR" src="qr.png" alt="UPI QR" class="qr-code">
+          <p class="qr-label">QR for scan</p>
+          <p id="upiAmount" class="amount-highlight"></p>
+          <p class="qr-label">Scan this QR to complete payment</p>
+          <button id="upiVerify" class="cta-btn" style="width:100%; margin-top:1rem;">Verify Payment</button>
+        </div>
+      </div>
+      
+      <div id="cardSection" style="display:none;">
+        <div class="form-field">
+          <label>Cardholder Name</label>
+          <input id="cardName" placeholder="John Doe">
+        </div>
+        <div id="card-element"></div>
+        <div id="card-errors"></div>
+      </div>
+
+      <div id="codSection" style="display:none;">
+        <div style="text-align:center; padding:2.5rem; background: linear-gradient(135deg, #f0f8ff, #e3f2fd); border-radius:24px;">
+          <i class="fas fa-home" style="font-size:4.5rem; color:#28a745; margin-bottom:1rem;"></i>
+          <h3>Cash on Delivery</h3>
+          <p style="color:#666; font-size:1.1rem;">Pay cash securely to delivery person. No prepayment needed.</p>
+        </div>
+      </div>
+
+      <button id="confirmPayment" class="cta-btn" style="width:100%; font-size:1.1rem; padding:1.2rem;">Complete Order</button>
+      <p id="transactionStatus" class="status-display"></p>
+    </div>
+  </div>
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script>
+    const stripe = Stripe('pk_test_51PMr8sIJ9K6o9m7y4z8pQJ2K81qI9K6o9m7y4z8p');
+    
+    // Load cart total
+    const urlParams = new URLSearchParams(window.location.search);
+    const totalCents = parseInt(urlParams.get('total')) || 2000;
+    const totalUSD = (totalCents / 100).toFixed(2);
+    const totalINR = Math.round(totalUSD * 83);
+    document.getElementById('totalINR').textContent = `₹${totalINR.toLocaleString('en-IN')}`;
+
+    // Card setup
+    const elements = stripe.elements();
+    const cardElement = elements.create('card', {
+      style: {
+        base: {
+          fontSize: '16px',
+          color: '#424770',
+          '::placeholder': {color: '#aab7c4'}
+        }
+      }
+    });
+    cardElement.mount('#card-element');
+
+    // Load address
+    const savedAddress = JSON.parse(localStorage.getItem('deliveryAddress')) || {};
+    Object.entries(savedAddress).forEach(([key, value]) => {
+      const input = document.getElementById(key);
+      if (input) input.value = value;
+    });
+
+    // Confirm address
+    document.getElementById('confirmAddress').onclick = () => {
+      const formData = new FormData();
+      ['fullName', 'phone', 'address1', 'address2', 'pincode', 'city', 'state'].forEach(id => {
+        formData.append(id, document.getElementById(id).value);
+      });
+
+      const address = Object.fromEntries(formData);
+      if (address.fullName && address.phone && address.address1 && address.pincode && address.city && address.state) {
+        localStorage.setItem('deliveryAddress', JSON.stringify(address));
+        document.getElementById('addressStatus').textContent = '✅ Address Saved Successfully';
+        document.getElementById('addressStatus').className = 'status-success';
+      } else {
+        document.getElementById('addressStatus').textContent = '⚠️ Please fill all required fields';
+        document.getElementById('addressStatus').className = 'status-error';
+      }
+    };
+
+    // Payment options
+    let currentMethod = 'online';
+    document.querySelectorAll('.payment-option').forEach(option => {
+      option.onclick = () => {
+        document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('active'));
+        option.classList.add('active');
+        currentMethod = option.dataset.method;
+        
+        document.getElementById('onlinePayment').style.display = currentMethod === 'online' ? 'block' : 'none';
+        document.getElementById('cardSection').style.display = currentMethod === 'card' ? 'block' : 'none';
+        document.getElementById('codSection').style.display = currentMethod === 'cod' ? 'block' : 'none';
+      };
+    });
+
+    // Generate QR
+    document.getElementById('confirmPayment').onclick = () => {
+      document.getElementById('upiQR').src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=upi://pay?pa=7979849974@fam&am=${totalCents}&tn=FlipMart-Order-${Date.now()}`;
+      document.getElementById('upiAmount').textContent = `₹${totalINR.toLocaleString('en-IN')}`;
+      document.getElementById('transactionStatus').textContent = 'QR ready - scan to pay';
+      document.getElementById('transactionStatus').className = 'status-processing';
+    };
+
+    // Card validation
+    cardElement.on('change', event => {
+      document.getElementById('card-errors').textContent = event.error ? event.error.message : '';
+    });
+
+    // UPI Verify (placeholder)
+    document.getElementById('upiVerify').onclick = () => {
+      document.getElementById('transactionStatus').textContent = 'Payment verified! Order confirmed.';
+      document.getElementById('transactionStatus').className = 'status-success';
+      setTimeout(() => location.href = 'index.html?success=1', 2000);
+    };
+
+    // Final payment (demo)
+    document.querySelector('.cta-btn').onclick = () => {
+      if (currentMethod === 'card') {
+        stripe.confirmCardPayment(totalCents, {
+          payment_method: {
+            card: cardElement,
+            billing_details: { name: document.getElementById('cardName').value || 'Guest' }
+          }
+        }).then(({error}) => {
+          if (error) {
+            document.getElementById('transactionStatus').textContent = error.message;
+            document.getElementById('transactionStatus').className = 'status-error';
+          } else {
+            location.href = 'index.html?success=1';
+          }
+        });
+      } else {
+        location.href = 'index.html?success=1';
+      }
+    };
+  </script>
+</body>
+</html>

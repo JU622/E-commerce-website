@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout - FlipMart</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="checkout-payment.css" />
+
+
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <h2><i class="fas fa-shopping-bag"></i> FlipMart</h2>
+      </div>
+      <div class="nav-icons">
+        <a href="index.html" class="nav-icon"><i class="fas fa-home"></i> Home</a>
+        <a href="address.html" class="nav-icon"><i class="fas fa-map-marker-alt"></i> Address</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top: 80px;">
+    <section class="checkout-page glass-panel" style="padding: 3rem; max-width: 1000px; margin: 0 auto;">
+      <h1 style="text-align: center; font-size: 2.8rem; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        <i class="fas fa-credit-card"></i> Choose Payment
+      </h1>
+
+      <!-- Address Confirmed -->
+      <div class="glass-panel" style="margin-bottom: 2.5rem; text-align: center; padding: 2rem;">
+        <i class="fas fa-check-circle" style="font-size: 3rem; color: #28a745;"></i>
+        <h3 style="color: #28a745;">Address Confirmed ✓</h3>
+        <p>Saved delivery address loaded. <a href="address.html" style="color: #2874f0;">Change</a></p>
+      </div>
+
+      <!-- Cart Summary -->
+      <div class="glass-panel" style="padding: 2rem; margin-bottom: 2rem;">
+        <h3 style="margin-bottom: 1rem;"><i class="fas fa-receipt"></i> Order Summary</h3>
+        <div id="cartSummary">
+          <div id="cartSummaryContent" style="font-size: 1.4rem; margin-bottom: 0.5rem;">
+            <strong>Total Items: <span id="totalItemsCount">0</span></strong> | <strong>₹<span id="grandTotal">0</span></strong>
+          </div>
+          <small style="color: rgba(255,255,255,0.8);">Incl. taxes & delivery</small>
+          <div id="emptyCartMsg" class="cart-empty" style="display: none;">
+            <i class="fas fa-shopping-cart"></i>
+            <p>Your cart is empty. <a href="index.html" style="color: #2874f0;">Continue Shopping</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Creative Payment Methods -->
+      <div class="payment-grid">
+        <!-- UPI/QR -->
+        <div class="method-card glass-panel active" data-method="upi">
+          <div style="text-align: center; padding: 2rem;">
+            <div class="icon-3d">📱</div>
+            <h3>UPI / QR Pay</h3>
+            <p style="color: #666;">PhonePe, GPay, Paytm - Instant & secure</p>
+            <div class="qr-section" style="margin: 1.5rem 0;">
+              <div class="qr-glow" style="display: none;" id="qrDisplay">
+                <img id="upiQR" src="qr.png" style="width: 180px; border-radius: 16px;">
+                <p id="upiAmount" style="font-weight: 700; font-size: 1.4rem; margin-top: 0.5rem;"></p>
+                <p style="color: #28a745; font-weight: 500; margin-top: 0.5rem;">Scan to pay instantly!</p>
+              </div>
+              <p id="qrInstruction" style="font-weight: 500; color: #666; margin-top: 1rem;">Click "Pay with QR" to generate payment QR code</p>
+            </div>
+            <button id="upiPay" class="cta-btn" style="width: 100%;">Pay with QR</button>
+          </div>
+        </div>
+
+
+
+        <!-- COD -->
+        <div class="method-card glass-panel" data-method="cod">
+          <div style="text-align: center; padding: 2.5rem;">
+            <div class="icon-3d">🚚</div>
+            <h3>Cash on Delivery</h3>
+            <p style="color: #666; font-size: 1.1rem;">Pay when delivered<br>No advance payment</p>
+            <button id="codPay" class="cta-btn" style="width: 100%; background: linear-gradient(135deg, #28a745, #20c997);">Order COD</button>
+          </div>
+        </div>
+      </div>
+      <div id="paymentMessage" style="margin-top: 1.5rem; padding: 1.5rem; background: rgba(40,167,69,0.1); border: 1px solid rgba(40,167,69,0.3); border-radius: 16px; text-align: center; display: none;">
+        <i class="fas fa-check-circle" style="color: #28a745; font-size: 1.5rem; margin-right: 0.5rem;"></i>
+        <span id="messageText"></span>
+      </div>
+
+      <div style="text-align: center; margin-top: 2rem; padding: 1.5rem; background: rgba(40,116,240,0.1); border-radius: 16px;">
+        <i class="fas fa-lock" style="color: #2874f0;"></i>
+        <span style="color: #2874f0; font-weight: 500;">Secure checkout • Encrypted payments</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script>
+    const stripe = Stripe('pk_test_51PMr8sIJ9K6o9m7y4z8pQJ2K81qI9K6o9m7y4z8p');
+    const elements = stripe.elements();
+    const card = elements.create('card');
+    // card.mount('#card-element'); // Removed card payment
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const totalCentsParam = urlParams.get('total') || '199900'; // default ₹1999 = 199900 cents
+    const totalCents = parseInt(totalCentsParam);
+    const totalINR = Math.round(totalCents / 100);
+
+    // Simple accurate cart summary - total items + total amount only
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    
+    if (cart.length === 0) {
+      document.getElementById('emptyCartMsg').style.display = 'block';
+    } else {
+      document.getElementById('totalItemsCount').textContent = totalItems;
+      document.getElementById('grandTotal').textContent = totalINR.toLocaleString('en-IN');
+    }
+
+    const paymentMessage = document.getElementById('paymentMessage');
+    const messageText = document.getElementById('messageText');
+    
+    let currentMethod = 'upi';
+    document.querySelectorAll('.method-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.method-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        currentMethod = card.dataset.method;
+        
+        // Show appropriate message
+        paymentMessage.style.display = 'block';
+        switch(currentMethod) {
+          case 'upi':
+            messageText.textContent = 'Scan QR code with GPay, PhonePe or Paytm to complete payment instantly!';
+            paymentMessage.style.background = 'rgba(40,167,69,0.1)';
+            paymentMessage.style.borderColor = 'rgba(40,167,69,0.3)';
+            break;
+
+          case 'cod':
+            messageText.textContent = 'Order confirmed! Pay exact amount to delivery person. No prepayment needed.';
+            paymentMessage.style.background = 'rgba(255,193,7,0.1)';
+            paymentMessage.style.borderColor = 'rgba(255,193,7,0.3)';
+            break;
+        }
+      });
+    });
+
+    // UPI QR
+    // Show success message before redirect
+    function showOrderConfirmed() {
+      alert('🎉 Order placed successfully! Redirecting to confirmation page...');
+    }
+
+      document.getElementById('upiPay').onclick = () => {
+      // Show dynamic QR code immediately for scanning - 20 seconds scan time
+      document.getElementById('upiQR').src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=upi://pay?pa=7979849974@fam&am=${totalCents}&tn=FlipMart-${Date.now()}`;
+      document.getElementById('upiAmount').textContent = `₹${totalINR.toLocaleString('en-IN')}`;
+      document.getElementById('qrInstruction').style.display = 'none';
+      document.getElementById('qrDisplay').style.display = 'block';
+      document.getElementById('upiPay').textContent = 'Payment in Progress...';
+      document.getElementById('upiPay').disabled = true;
+      
+      // 20 seconds for customer to scan QR
+      setTimeout(() => {
+        showOrderConfirmed();
+        location.href = 'checkout-complete.html';
+      }, 20000);
+    };
+
+    // Card payment code removed
+
+    // COD
+    document.getElementById('codPay').onclick = () => {
+      showOrderConfirmed();
+      setTimeout(() => location.href = 'checkout-complete.html', 1500);
+    };
+
+    // Load saved address display
+    const addr = JSON.parse(localStorage.getItem('deliveryAddress') || '{}');
+    if (Object.keys(addr).length) {
+      // Show address preview
+    }
+  </script>
+</body>
+</html>

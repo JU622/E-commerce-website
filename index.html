@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopaholic</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="top-strip">
+        <div class="top-strip-inner">
+            <a href="#" class="top-link">Explore Plus</a>
+            <a href="#" class="top-link">Sell</a>
+            <a href="#" class="top-link">Customer Care</a>
+            <a href="#" class="top-link">Download App</a>
+        </div>
+    </div>
+    <!-- Header/Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2><i class="fas fa-shopping-bag"></i> FlipMart</h2>
+            </div>
+            <div class="nav-search" style="position:relative;">
+                <input type="text" id="searchInput" placeholder="Search for products...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+                <div class="search-suggestions" id="searchSuggestions" style="display:none;"></div>
+            </div>
+            <div class="nav-icons">
+                <div class="nav-icon category-trigger" id="categoryTrigger">
+                    <i class="fas fa-list"></i>
+                    <span>Categories</span>
+                </div>
+                <div class="nav-icon" id="loginSellerIcon">
+                    <i class="fas fa-user" id="loginIcon"></i>
+                    <span>Login</span>
+                </div>
+                <div class="nav-icon seller-icon" id="sellerIcon" style="display: none;">
+                    <i class="fas fa-store"></i>
+                    <span>Seller</span>
+                </div>
+                <div class="nav-icon cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart (<span id="cartCount">0</span>)</span>
+                </div>
+                <div class="nav-icon hamburger" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+        <div class="mega-menu" id="megaMenu">
+            <div class="mega-section">
+                <h4>Electronics</h4>
+                <a href="#">Mobiles</a>
+                <a href="#">Laptops</a>
+                <a href="#">TVs</a>
+                <a href="#">Audio</a>
+            </div>
+            <div class="mega-section">
+                <h4>Fashion</h4>
+                <a href="#">Men</a>
+                <a href="#">Women</a>
+                <a href="#">Kids</a>
+                <a href="#">Footwear</a>
+            </div>
+            <div class="mega-section">
+                <h4>Home</h4>
+                <a href="#">Furniture</a>
+                <a href="#">Decor</a>
+                <a href="#">Kitchen</a>
+                <a href="#">Bedding</a>
+            </div>
+            <div class="mega-section">
+                <h4>Highlights</h4>
+                <a href="#">Top Picks</a>
+                <a href="#">Trending</a>
+                <a href="#">Bank Perks</a>
+                <a href="#">New Arrivals</a>
+            </div>
+        </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-header">
+            <h3>Menu</h3>
+            <i class="fas fa-times" id="closeMobileMenu"></i>
+        </div>
+        <ul>
+            <li data-category="all">All Products</li>
+            <li data-category="electronics">Electronics</li>
+            <li data-category="fashion">Fashion</li>
+            <li data-category="home">Home &amp; Living</li>
+            <li data-category="books">Books</li>
+        </ul>
+    </div>
+
+    <div class="filter-drawer" id="filterDrawer">
+        <div class="filter-header">
+            <h3>Filters</h3>
+            <button id="closeFilterDrawer" class="close-filter"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="filter-group">
+            <h4>Category</h4>
+            <label><input type="checkbox" class="category-filter" value="electronics"> Electronics</label>
+            <label><input type="checkbox" class="category-filter" value="fashion"> Fashion</label>
+            <label><input type="checkbox" class="category-filter" value="home"> Home</label>
+            <label><input type="checkbox" class="category-filter" value="books"> Books</label>
+        </div>
+        <div class="filter-group">
+            <h4>Price</h4>
+            <label><input type="radio" name="price" value="low"> Low to High</label>
+            <label><input type="radio" name="price" value="high"> High to Low</label>
+        </div>
+        <button id="applyFilters" class="cta-btn">Apply Filters</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-slider" id="heroSlider">
+            <div class="slide active">
+                <h1>Welcome to Shopaholic!</h1>
+                <p>Explore the latest curated collections</p>
+                <button class="cta-btn">Shop Now</button>
+            </div>
+            <div class="slide">
+                <h1>New Arrivals</h1>
+                <p>Latest products just in!</p>
+                <button class="cta-btn">Explore</button>
+            </div>
+            <div class="slide">
+                <h1>Free Shipping</h1>
+                <p>On orders above $50</p>
+                <button class="cta-btn">Learn More</button>
+            </div>
+        </div>
+        <div class="slider-nav">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+        </div>
+    </section>
+
+    <section class="mega-banner">
+        <div class="mega-left">
+            <div class="mega-subcard">Fashion Fiesta</div>
+            <div class="mega-subcard">Electronics Extravaganza</div>
+        </div>
+        <div class="mega-main">
+            <h2>Great value from top brands</h2>
+            <p>Discover curated selections and best-selling choices. Limited availability.</p>
+            <button class="cta-btn">Explore all</button>
+        </div>
+        <div class="mega-right">
+            <img src="https://images.unsplash.com/photo-1600180758895-1f75c9cae368?w=400&h=225&fit=crop" alt="Mega sale" />
+        </div>
+    </section>
+
+    <!-- Features Promo Row -->
+    <section class="promo-row">
+        <div class="promo-scroller">
+            <div class="promo-item">Best Picks</div>
+            <div class="promo-item">Daily Highlights</div>
+            <div class="promo-item">Top Fashion</div>
+            <div class="promo-item">Electronics Collection</div>
+            <div class="promo-item">Home Essentials</div>
+            <div class="promo-item">Bookstore</div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <h2>Shop by Category</h2>
+        <div class="category-grid">
+            <div class="category-card" data-category="electronics">
+                <i class="fas fa-laptop"></i>
+                <h3>Electronics</h3>
+            </div>
+            <div class="category-card" data-category="fashion">
+                <i class="fas fa-tshirt"></i>
+                <h3>Fashion</h3>
+            </div>
+            <div class="category-card" data-category="home">
+                <i class="fas fa-home"></i>
+                <h3>Home &amp; Living</h3>
+            </div>
+            <div class="category-card" data-category="books">
+                <i class="fas fa-book"></i>
+                <h3>Books</h3>
+                <a href="#" class="view-all">View All →</a>
+            </div>
+            <div class="category-card" data-category="sports">
+                <i class="fas fa-dumbbell"></i>
+                <h3>Sports</h3>
+                <a href="#" class="view-all">View All →</a>
+            </div>
+            <div class="category-card" data-category="beauty">
+                <i class="fas fa-spa"></i>
+                <h3>Beauty</h3>
+                <a href="#" class="view-all">View All →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="section-header">
+            <h2>Featured Products</h2>
+            <div class="sort-filter">
+                <select id="sortSelect">
+                    <option value="name">Sort by Name</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be populated by JS -->
+    </div>
+</section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>What Our Customers Say</h2>
+            <div class="testimonials-container" id="testimonialsContainer">
+                <!-- Populated by JS -->
+            </div>
+            <div class="testimonial-dots">
+                <span class="t-dot active" data-t="0"></span>
+                <span class="t-dot" data-t="1"></span>
+                <span class="t-dot" data-t="2"></span>
+                <span class="t-dot" data-t="3"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Shopping Cart</h2>
+                <span class="close" id="closeCart">&amp;times;</span>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p>Your cart is empty</p>
+            </div>
+            <div class="cart-total">
+                <h3>Total: $<span id="cartTotal">0</span></h3>
+            </div>
+            <div class="cart-actions">
+                <button class="btn-clear" id="clearCart">Clear Cart</button>
+            <button class="btn-checkout">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user"></i> Login / Sign Up</h2>
+                <span class="close" id="closeLogin">&amp;times;</span>
+            </div>
+            <div class="login-form-container" id="loginForm">
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="toggleSignup">Create Account</button>
+                        <button type="submit" class="btn-primary">Login</button>
+                    </div>
+                </form>
+                <div id="loginMessage"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seller Onboarding Modal -->
+    <div class="modal" id="sellerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-store"></i> Become a Seller</h2>
+                <span class="close" id="closeSeller">&times;</span>
+            </div>
+            <div class="seller-form-container" id="sellerFormContainer" style="padding: 1rem;">
+                <form id="sellerForm">
+                    <div class="form-group">
+                        <label for="sellerName">Full Name</label>
+                        <input type="text" id="sellerName" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sellerEmail">Email</label>
+                        <input type="email" id="sellerEmail" placeholder="Your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="storeName">Store Name</label>
+                        <input type="text" id="storeName" placeholder="Your store name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productCategory">Primary Category</label>
+                        <select id="productCategory" required>
+                            <option value="">Select category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="fashion">Fashion</option>
+                            <option value="home">Home</option>
+                            <option value="books">Books</option>
+                            <option value="sports">Sports</option>
+                            <option value="beauty">Beauty</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Submit Request</button>
+                    </div>
+                </form>
+                <div id="sellerMessage" style="margin-top: 0.75rem;font-weight:600;color:#217335;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+
+    <div class="mobile-bottom-cta" id="mobileBottomCta">
+        <div>Enjoy fast checkout</div>
+        <button onclick="window.location.href='checkout.html'">Checkout Now</button>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>FlipMart</h3>
+                <p>Your one-stop shop for everything!</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&amp;copy; 2024 FlipMart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
